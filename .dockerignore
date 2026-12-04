@@ -1,0 +1,7 @@
+.git
+flake.nix
+flake.lock
+k8s.yaml
+README.md
+__pycache__
+*.pyc
