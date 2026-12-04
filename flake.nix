@@ -21,7 +21,18 @@
 		 TAG="''${1:-v1}"
 		 IMAGE="europe-west4-docker.pkg.dev/$PROJECT/$REPO/$NAME:$TAG"
 
-		 # Don't have acces to cloud build 
+		 gcloud artifacts repositories describe "$REPO" --location=europe-west4 >/dev/null 2>&1 \
+		 || gcloud artifacts repositories create "$REPO" \
+		 --repository-format=docker --location=europe-west4
+
+		 # Cloud build (acces forbidden)
+
+		 # gcloud builds submit \
+		 # --region europe-west4 \
+		 # --default-buckets-behavior regional-user-owned-bucket \
+		 # --tag "$IMAGE" .
+
+		 # Local build
 
 		 gcloud auth configure-docker europe-west4-docker.pkg.dev
 		 docker build -t "europe-west4-docker.pkg.dev/$PROJECT/$REPO/$NAME:$TAG" .
